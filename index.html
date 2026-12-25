@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="PHAMNGOCQUYNH.COM — Kết nối đầu tư – Kiến tạo tương lai. Bất động sản Lâm Hà (Nam Ban, Nam Hà, Đinh Văn, Phú Sơn, Tân Hà, Phúc Thọ) và vùng ven Đà Lạt. Hotline & Zalo: 0901.599.529."
+  />
+  <meta property="og:title" content="PHAMNGOCQUYNH.COM | Bất Động Sản Lâm Hà &amp; Vùng Ven Đà Lạt" />
+  <meta property="og:description" content="Kết nối đầu tư – Kiến tạo tương lai. Tư vấn bất động sản Lâm Hà và vùng ven Đà Lạt. Hotline/Zalo: 0901.599.529." />
+  <meta property="og:type" content="website" />
+  <title>PHAMNGOCQUYNH.COM | Bất Động Sản Lâm Hà &amp; Vùng Ven Đà Lạt</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Font Montserrat hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Dữ liệu tách riêng để dễ dàng thêm/sửa bất động sản và tin tức -->
+  <script defer src="data/properties.js"></script>
+  <script defer src="data/news.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- ====================================================================
+       1. MENU ĐIỀU HƯỚNG (HEADER)
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#trang-chu" class="brand" aria-label="PHAMNGOCQUYNH.COM — Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 23L13.5 9L20.5 19L24 14L28 23H4Z" stroke="#D1AD69" stroke-width="2" stroke-linejoin="round" />
+            <path d="M13.5 9L13.5 23" stroke="#D1AD69" stroke-width="1.5" stroke-opacity="0.7" />
+            <circle cx="23.5" cy="8.5" r="2.2" fill="#D1AD69" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PHAMNGOCQUYNH.COM</span>
+          <span class="brand-sub">Lâm Hà &amp; Vùng Ven Đà Lạt</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Điều hướng chính">
+        <a href="#trang-chu" class="nav-link is-active">Trang chủ</a>
+        <a href="#tim-kiem" class="nav-link">Tìm kiếm</a>
+        <a href="#san-pham" class="nav-link">Sản phẩm</a>
+        <a href="#tin-tuc" class="nav-link">Tin tức</a>
+        <a href="#gioi-thieu" class="nav-link">Giới thiệu</a>
+        <a href="#lien-he" class="nav-link">Liên hệ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://zalo.me/0901599529"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-zalo"
+          aria-label="Nhắn Zalo 0901.599.529"
+          title="Nhắn Zalo 0901.599.529"
+        >
+          <span>Zalo</span>
+        </a>
+        <a href="tel:0901599529" class="nav-phone" aria-label="Gọi ngay 0901.599.529">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>0901.599.529</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu trượt trên điện thoại -->
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu di động" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer-top">
+        <span class="brand-name">PHAMNGOCQUYNH.COM</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Đóng menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-list" aria-label="Liên kết di động">
+        <a href="#trang-chu" class="mobile-nav-link is-active">Trang chủ</a>
+        <a href="#tim-kiem" class="mobile-nav-link">Tìm kiếm bất động sản</a>
+        <a href="#san-pham" class="mobile-nav-link">Sản phẩm bất động sản</a>
+        <a href="#tin-tuc" class="mobile-nav-link">Tin tức &amp; Thị trường</a>
+        <a href="#gioi-thieu" class="mobile-nav-link">Giới thiệu thương hiệu</a>
+        <a href="#lien-he" class="mobile-nav-link">Liên hệ tư vấn</a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <a href="tel:0901599529" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Gọi ngay: 0901.599.529</span>
+      </a>
+      <a
+        href="https://zalo.me/0901599529"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-light"
+      >
+        <span>Nhắn Zalo: 0901.599.529</span>
+      </a>
+      <p class="mobile-drawer-note">PHAMNGOCQUYNH.COM · Bất động sản Lâm Hà &amp; vùng ven Đà Lạt.</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==================================================================
+         2. BANNER CHÍNH (HERO)
+         ================================================================== -->
+    <section class="hero" id="trang-chu">
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          src="assets/images/hero-dalat.jpg"
+          alt="Cảnh quan đồi thông và biệt thự nghỉ dưỡng cao nguyên Lâm Hà vùng ven Đà Lạt"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badges">
+          <span class="hero-pill">Bất động sản Lâm Hà &amp; Vùng ven Đà Lạt</span>
+        </div>
+
+        <p class="hero-brand-kicker">PHAMNGOCQUYNH.COM</p>
+        <h1 class="hero-title">
+          Kết nối đầu tư – <span class="accent-gold">Kiến tạo tương lai.</span>
+        </h1>
+        <p class="hero-desc">
+          Tuyển chọn các dòng bất động sản nghỉ dưỡng, nhà vườn và quỹ đất giàu tiềm năng tại Nam Ban, Nam Hà, Đinh Văn, Phú Sơn, Tân Hà, Phúc Thọ (Lâm Hà) cùng vùng ven Đà Lạt — đồng hành minh bạch cùng giá trị sở hữu bền vững.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#san-pham" class="btn btn-gold">
+            <span>Khám phá danh mục bất động sản</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="tel:0901599529" class="btn btn-outline-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Hotline: 0901.599.529</span>
+          </a>
+          <a
+            href="https://zalo.me/0901599529"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-light"
+          >
+            <span>Nhắn Zalo</span>
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="hero-highlight-item">
+            <span class="hero-highlight-dot" aria-hidden="true"></span>
+            <span>Chuyên sâu thị trường Lâm Hà &amp; Vùng ven Đà Lạt</span>
+          </div>
+          <div class="hero-highlight-item">
+            <span class="hero-highlight-dot" aria-hidden="true"></span>
+            <span>Tư vấn minh bạch, hỗ trợ khảo sát thực địa</span>
+          </div>
+          <div class="hero-highlight-item">
+            <span class="hero-highlight-dot" aria-hidden="true"></span>
+            <span>Hotline &amp; Zalo: 0901.599.529</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         3. KHU VỰC TÌM KIẾM
+         ================================================================== -->
+    <section class="search-section" id="tim-kiem" aria-labelledby="search-heading">
+      <div class="container">
+        <div class="search-card">
+          <div class="search-card-header">
+            <h2 class="search-card-title" id="search-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span>Tìm kiếm bất động sản theo nhu cầu</span>
+            </h2>
+            <span class="search-card-hint">Lọc nhanh trên toàn bộ danh mục sản phẩm</span>
+          </div>
+
+          <form class="search-form" id="search-form" novalidate>
+            <div class="search-grid">
+              <div class="field-group field-keyword">
+                <label class="field-label" for="search-keyword">Từ khóa / Mã BĐS</label>
+                <input
+                  type="text"
+                  id="search-keyword"
+                  class="field-control"
+                  placeholder="VD: PNQ-001, Nam Ban, Đinh Văn, nhà vườn..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="search-location">Khu vực</label>
+                <select id="search-location" class="field-control">
+                  <option value="all">Tất cả khu vực</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="search-type">Loại hình</label>
+                <select id="search-type" class="field-control">
+                  <option value="all">Tất cả loại hình</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="search-purpose">Mục đích</label>
+                <select id="search-purpose" class="field-control">
+                  <option value="all">Tất cả mục đích</option>
+                </select>
+              </div>
+
+              <div class="search-actions">
+                <button type="submit" class="btn btn-forest">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <span>Tìm kiếm</span>
+                </button>
+                <button type="button" class="btn-reset-icon" id="search-reset" title="Đặt lại bộ lọc">
+                  <span>Đặt lại</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. DANH MỤC SẢN PHẨM BẤT ĐỘNG SẢN (TẢI TỰ ĐỘNG TỪ data/properties.js)
+         ================================================================== -->
+    <section class="section" id="san-pham" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Danh mục bất động sản</span>
+          <h2 class="section-title" id="products-heading">Sản Phẩm Lâm Hà &amp; Vùng Ven Đà Lạt</h2>
+          <p class="section-desc">
+            Danh sách sản phẩm được quản lý tập trung và cập nhật thường xuyên theo từng địa bàn trọng điểm tại huyện Lâm Hà và khu vực giáp ranh Đà Lạt.
+          </p>
+        </div>
+
+        <!-- Thông báo tự động ẩn đi khi toàn bộ sản phẩm đều đã chuyển sang hàng thật (isSample: false) -->
+        <div class="demo-notice" id="sample-notice" role="note" hidden>
+          <svg class="demo-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <p>
+            <strong>Lưu ý minh bạch:</strong> Các thẻ có gắn nhãn <strong>“Mẫu tham khảo”</strong> là khung sản phẩm mẫu chờ cập nhật dữ liệu thật trong file <code>data/properties.js</code>. Thông tin giá bán và pháp lý thực tế chỉ được công bố sau khi xác minh hồ sơ cụ thể hoặc liên hệ trực tiếp <strong>0901.599.529</strong>.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-chips" id="property-filter-chips" role="group" aria-label="Lọc nhanh theo nhóm sản phẩm">
+            <button type="button" class="filter-chip is-active" data-group="all">Tất cả</button>
+            <button type="button" class="filter-chip" data-group="nha-o">Biệt thự &amp; Nhà vườn</button>
+            <button type="button" class="filter-chip" data-group="dat-dai">Đất nền &amp; Đất vườn</button>
+            <button type="button" class="filter-chip" data-group="khai-thac">Homestay &amp; Quỹ đất</button>
+          </div>
+          <p class="results-summary" id="results-summary" aria-live="polite">
+            Đang tải danh sách bất động sản...
+          </p>
+        </div>
+
+        <!-- Các thẻ bất động sản sẽ được hiển thị tự động từ data/properties.js -->
+        <div class="property-grid" id="property-grid"></div>
+
+        <!-- Nút Xem thêm khi danh sách vượt quá 6 sản phẩm -->
+        <div class="load-more-wrap" id="property-load-more-wrap" hidden>
+          <button type="button" class="btn btn-outline-forest" id="property-load-more-btn">
+            <span>Xem thêm sản phẩm</span>
+          </button>
+        </div>
+
+        <!-- Trạng thái không tìm thấy kết quả -->
+        <div class="empty-state" id="empty-state">
+          <h3>Không tìm thấy sản phẩm phù hợp</h3>
+          <p>
+            Hãy thử đổi từ khóa, chọn lại khu vực hoặc đặt lại bộ lọc để xem toàn bộ danh mục bất động sản hiện có.
+          </p>
+          <button type="button" class="btn btn-forest" id="empty-reset-btn">
+            Xem lại toàn bộ sản phẩm
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         5. TIN TỨC & THỊ TRƯỜNG BẤT ĐỘNG SẢN (TẢI TỪ data/news.js)
+         ================================================================== -->
+    <section class="section news-section" id="tin-tuc" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="news-header-row">
+          <div class="section-header">
+            <span class="eyebrow">Tin tức &amp; Thị trường</span>
+            <h2 class="section-title" id="news-heading">Góc Nhìn Bất Động Sản Lâm Hà – Đà Lạt</h2>
+            <p class="section-desc">
+              Cập nhật thông tin thị trường, lưu ý quy hoạch – pháp lý và kinh nghiệm thực tế khi tìm hiểu bất động sản vùng cao nguyên.
+            </p>
+          </div>
+
+          <div class="filter-chips news-filter-chips" id="news-filter-chips" role="group" aria-label="Lọc tin tức theo chuyên mục">
+            <button type="button" class="filter-chip is-active" data-news-cat="all">Tất cả</button>
+            <button type="button" class="filter-chip" data-news-cat="Thị trường">Thị trường</button>
+            <button type="button" class="filter-chip" data-news-cat="Quy hoạch">Quy hoạch</button>
+            <button type="button" class="filter-chip" data-news-cat="Kinh nghiệm">Kinh nghiệm</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="news-grid"></div>
+
+        <div class="load-more-wrap" id="news-load-more-wrap" hidden>
+          <button type="button" class="btn btn-outline-forest" id="news-load-more-btn">
+            <span>Xem thêm bài viết</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         6. GIỚI THIỆU THƯƠNG HIỆU
+         ================================================================== -->
+    <section class="section about-section" id="gioi-thieu" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-image-frame">
+            <img
+              src="assets/images/brand-intro.jpg"
+              alt="Không gian hiên nghỉ dưỡng nhìn ra thung lũng rừng thông vùng ven Đà Lạt"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-floating-tag">
+            <span>PHAMNGOCQUYNH.COM</span>
+            <strong>Chuyên sâu thị trường Lâm Hà &amp; vùng ven Đà Lạt</strong>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="eyebrow">Giới thiệu thương hiệu</span>
+          <h2 class="section-title" id="about-heading">
+            PHAMNGOCQUYNH.COM — Đồng hành cùng giá trị sống và đầu tư bền vững
+          </h2>
+
+          <blockquote class="about-quote">
+            “Kết nối đầu tư – Kiến tạo tương lai.”
+          </blockquote>
+
+          <p class="about-text">
+            <strong>PHAMNGOCQUYNH.COM</strong> hoạt động chuyên sâu trong lĩnh vực bất động sản tại huyện Lâm Hà và các khu vực vùng ven Đà Lạt — bao gồm Nam Ban, Nam Hà, Đinh Văn, Phú Sơn, Tân Hà, Phúc Thọ, Mê Linh và khu vực giáp ranh TP. Đà Lạt.
+          </p>
+          <p class="about-text">
+            Chúng tôi lấy sự rõ ràng làm nền tảng trong mọi cuộc trao đổi: lắng nghe đúng nhu cầu thực tế, hỗ trợ khảo sát trực tiếp tận nơi và cùng khách hàng kiểm tra kỹ thông tin trước khi ra quyết định.
+          </p>
+
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <h3>Am hiểu địa bàn</h3>
+              <p>Theo sát đặc điểm từng khu vực trọng điểm tại Lâm Hà như Nam Hà, Nam Ban, Đinh Văn, Phú Sơn, Tân Hà, Phúc Thọ và vùng ven Đà Lạt.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
+              <h3>Minh bạch thông tin</h3>
+              <p>Không công bố giá bán hay pháp lý suy đoán; hỗ trợ khách hàng kiểm tra hiện trạng thực địa và hồ sơ cụ thể theo đúng quy định.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </div>
+              <h3>Phù hợp từng nhu cầu</h3>
+              <p>Tư vấn định hướng rõ ràng theo từng mục tiêu: nghỉ dưỡng gia đình, an cư vùng ven, khai thác lưu trú hay tích lũy dài hạn.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Kết nối nhanh chóng</h3>
+              <p>Hỗ trợ trao đổi trực tiếp, gửi vị trí và sắp xếp lịch tham quan thực địa qua hotline &amp; Zalo 0901.599.529.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         7. KHU VỰC LIÊN HỆ
+         ================================================================== -->
+    <section class="section contact-section" id="lien-he" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow eyebrow-light">Liên hệ trực tiếp</span>
+          <h2 class="section-title" id="contact-heading">
+            Kết nối với PHAMNGOCQUYNH.COM để nhận tư vấn thực tế
+          </h2>
+          <p class="section-desc">
+            Quý khách cần trao đổi chi tiết về sản phẩm đang quan tâm, đặt lịch xem đất thực tế tại Lâm Hà hoặc tìm nguồn hàng theo ngân sách riêng? Hãy gọi trực tiếp, nhắn Zalo hoặc để lại thông tin bên cạnh.
+          </p>
+
+          <div class="hotline-card">
+            <p class="hotline-label">Hotline &amp; Zalo chính thức</p>
+            <a href="tel:0901599529" class="hotline-number">0901.599.529</a>
+            <div class="hotline-actions">
+              <a href="tel:0901599529" class="btn btn-gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Gọi ngay</span>
+              </a>
+              <a
+                href="https://zalo.me/0901599529"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-zalo"
+              >
+                <span>Nhắn Zalo</span>
+              </a>
+              <button type="button" class="btn btn-outline-light" id="copy-phone-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Sao chép số</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-detail-list">
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <strong>Khu vực hoạt động chính</strong>
+                <span>Nam Ban, Nam Hà, Đinh Văn, Phú Sơn, Tân Hà, Phúc Thọ (Lâm Hà) &amp; Vùng ven TP. Đà Lạt</span>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <div>
+                <strong>Thương hiệu &amp; Website</strong>
+                <span>PHAMNGOCQUYNH.COM · Kết nối đầu tư – Kiến tạo tương lai.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card reveal">
+          <h3>Gửi yêu cầu tư vấn nhanh</h3>
+          <p class="contact-form-subtitle">
+            Điền sơ bộ nhu cầu để hệ thống chuẩn bị sẵn nội dung gửi nhanh qua Zalo hoặc trao đổi trực tiếp.
+          </p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="contact-name">Họ và tên *</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="field-control"
+                  placeholder="Nhập họ tên của bạn"
+                  required
+                />
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-phone">Số điện thoại *</label>
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  class="field-control"
+                  placeholder="VD: 0901 599 529"
+                  required
+                />
+                <span class="field-error" id="error-phone" aria-live="polite"></span>
+              </div>
+
+              <div class="field-group full-span">
+                <label class="field-label" for="contact-area">Khu vực quan tâm</label>
+                <select id="contact-area" name="area" class="field-control">
+                  <option value="Lâm Hà & Vùng ven Đà Lạt (Cần tư vấn thêm)">Lâm Hà &amp; Vùng ven Đà Lạt (Cần tư vấn thêm)</option>
+                  <option value="Nam Ban Lâm Hà">Nam Ban Lâm Hà</option>
+                  <option value="Nam Hà Lâm Hà">Nam Hà Lâm Hà</option>
+                  <option value="Đinh Văn Lâm Hà">Đinh Văn Lâm Hà</option>
+                  <option value="Phú Sơn Lâm Hà">Phú Sơn Lâm Hà</option>
+                  <option value="Tân Hà Lâm Hà">Tân Hà Lâm Hà</option>
+                  <option value="Phúc Thọ Lâm Hà">Phúc Thọ Lâm Hà</option>
+                  <option value="Mê Linh Lâm Hà">Mê Linh Lâm Hà</option>
+                  <option value="Tà Nung – Ven Đà Lạt">Tà Nung – Ven Đà Lạt</option>
+                </select>
+              </div>
+
+              <div class="field-group full-span">
+                <label class="field-label" for="contact-message">Nhu cầu chi tiết</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  class="field-control"
+                  placeholder="Ví dụ: Tôi quan tâm đất nền view thoáng tại Nam Ban hoặc đặt lịch xem thực tế cuối tuần này..."
+                ></textarea>
+              </div>
+
+              <div class="full-span form-submit-row">
+                <button type="submit" class="btn btn-forest">
+                  <span>Tạo nội dung &amp; Kết nối tư vấn</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+                <a
+                  href="https://zalo.me/0901599529"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-forest"
+                >
+                  Nhắn Zalo ngay
+                </a>
+              </div>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#trang-chu" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 23L13.5 9L20.5 19L24 14L28 23H4Z" stroke="#D1AD69" stroke-width="2" stroke-linejoin="round" />
+                <path d="M13.5 9L13.5 23" stroke="#D1AD69" stroke-width="1.5" stroke-opacity="0.7" />
+                <circle cx="23.5" cy="8.5" r="2.2" fill="#D1AD69" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">PHAMNGOCQUYNH.COM</span>
+              <span class="brand-sub">Lâm Hà &amp; Vùng Ven Đà Lạt</span>
+            </span>
+          </a>
+          <p class="footer-slogan">Kết nối đầu tư – Kiến tạo tương lai.</p>
+          <p class="footer-desc">
+            Kênh thông tin bất động sản Lâm Hà và vùng ven Đà Lạt. Minh bạch thông tin, đồng hành khảo sát thực địa và tư vấn tận tâm theo đúng nhu cầu khách hàng.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Điều hướng nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="#trang-chu">Trang chủ</a></li>
+            <li><a href="#tim-kiem">Tìm kiếm sản phẩm</a></li>
+            <li><a href="#san-pham">Danh mục bất động sản</a></li>
+            <li><a href="#tin-tuc">Tin tức &amp; Thị trường</a></li>
+            <li><a href="#gioi-thieu">Giới thiệu thương hiệu</a></li>
+            <li><a href="#lien-he">Liên hệ tư vấn</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Thông tin liên hệ</h3>
+          <ul class="footer-contact-list">
+            <li>Hotline: <a href="tel:0901599529">0901.599.529</a></li>
+            <li>Zalo: <a href="https://zalo.me/0901599529" target="_blank" rel="noopener noreferrer">zalo.me/0901599529</a></li>
+            <li>Khu vực: Lâm Hà &amp; Vùng ven Đà Lạt</li>
+            <li>Website: PHAMNGOCQUYNH.COM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          <span>&copy; <span id="current-year">2026</span> PHAMNGOCQUYNH.COM. Bảo lưu mọi quyền.</span>
+          <span>Bất động sản Lâm Hà &amp; Vùng ven Đà Lạt · Hotline &amp; Zalo: 0901.599.529</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       MODAL XEM CHI TIẾT SẢN PHẨM BẤT ĐỘNG SẢN (CÓ THƯ VIỆN ẢNH)
+       ==================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="property-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-media">
+        <img id="modal-image" src="assets/images/prop-1.jpg" alt="" />
+        <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Ảnh trước">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Ảnh tiếp theo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+        <span class="gallery-counter" id="gallery-counter">1 / 1</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Đóng cửa sổ chi tiết">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dải ảnh thu nhỏ trong thư viện ảnh -->
+      <div class="modal-thumbs" id="modal-thumbs" aria-label="Thư viện ảnh sản phẩm"></div>
+
+      <div class="modal-body">
+        <div class="modal-badges" id="modal-badges"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-location" id="modal-location"></p>
+
+        <!-- Tự động ẩn khi sản phẩm có isSample: false -->
+        <div class="modal-disclaimer" id="modal-sample-note" hidden>
+          <strong>Lưu ý mẫu tham khảo:</strong> Đây là thẻ sản phẩm mẫu chờ cập nhật dữ liệu thật. Quý khách vui lòng gọi hoặc nhắn Zalo <strong>0901.599.529</strong> để nhận danh sách sản phẩm thực tế hiện có.
+        </div>
+
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <div class="modal-specs-grid">
+          <div class="modal-spec-box">
+            <span class="spec-label">Mã sản phẩm</span>
+            <span class="spec-value" id="modal-spec-code"></span>
+          </div>
+          <div class="modal-spec-box">
+            <span class="spec-label">Khu vực</span>
+            <span class="spec-value" id="modal-spec-location"></span>
+          </div>
+          <div class="modal-spec-box">
+            <span class="spec-label">Loại hình</span>
+            <span class="spec-value" id="modal-spec-type"></span>
+          </div>
+          <div class="modal-spec-box">
+            <span class="spec-label">Diện tích</span>
+            <span class="spec-value" id="modal-spec-area"></span>
+          </div>
+          <div class="modal-spec-box">
+            <span class="spec-label">Tình trạng pháp lý</span>
+            <span class="spec-value" id="modal-spec-legal"></span>
+          </div>
+          <div class="modal-spec-box modal-spec-price">
+            <span class="spec-label">Mức giá</span>
+            <span class="spec-value" id="modal-spec-price"></span>
+          </div>
+        </div>
+
+        <div class="modal-highlights">
+          <h4>Điểm nổi bật</h4>
+          <ul id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <a href="tel:0901599529" class="btn btn-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Gọi 0901.599.529</span>
+          </a>
+          <a
+            href="https://zalo.me/0901599529"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-zalo"
+          >
+            <span>Nhắn Zalo tư vấn</span>
+          </a>
+          <button type="button" class="btn btn-forest" id="modal-inquire-btn">
+            Gửi yêu cầu mã sản phẩm này
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL ĐỌC BÀI VIẾT TIN TỨC BẤT ĐỘNG SẢN
+       ==================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="news-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="news-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-article">
+      <div class="modal-media">
+        <img id="news-modal-image" src="assets/images/hero-dalat.jpg" alt="" />
+        <button type="button" class="modal-close" id="news-modal-close" aria-label="Đóng bài viết">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="article-meta" id="news-modal-meta"></div>
+        <h3 class="modal-title" id="news-modal-title"></h3>
+        <div class="article-content" id="news-modal-content"></div>
+
+        <div class="article-cta-box">
+          <div>
+            <strong>Cần trao đổi thực tế về thị trường Lâm Hà &amp; vùng ven Đà Lạt?</strong>
+            <p>Liên hệ trực tiếp PHAMNGOCQUYNH.COM qua hotline hoặc Zalo để được giải đáp chi tiết.</p>
+          </div>
+          <div class="article-cta-actions">
+            <a href="tel:0901599529" class="btn btn-gold">Gọi 0901.599.529</a>
+            <a href="https://zalo.me/0901599529" target="_blank" rel="noopener noreferrer" class="btn btn-zalo">Nhắn Zalo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút gọi nhanh, Zalo & cuộn lên đầu trang -->
+  <div class="floating-actions" id="floating-actions">
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Quay lại đầu trang" title="Lên đầu trang">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
+    <a
+      href="https://zalo.me/0901599529"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-zalo"
+      aria-label="Nhắn Zalo 0901.599.529"
+      title="Nhắn Zalo 0901.599.529"
+    >
+      <span>Zalo</span>
+    </a>
+    <a href="tel:0901599529" class="floating-call" aria-label="Gọi hotline 0901.599.529">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>0901.599.529</span>
+    </a>
+  </div>
+
+  <!-- Thông báo nhanh -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

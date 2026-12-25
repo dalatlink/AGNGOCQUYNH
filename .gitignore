@@ -1,0 +1,10 @@
+# Hệ điều hành Windows & macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# File tạm & trình soạn thảo
+*.tmp
+*.log
+.vscode/
+.idea/
